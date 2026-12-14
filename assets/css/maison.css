@@ -11,6 +11,8 @@
 .maison-hero__status { display: inline-flex; align-items: center; gap: 0.6em; margin-top: 1.4rem; font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.82rem; }
 .maison-hero__status::before { content: ''; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--cajou); }
 .maison-hero__cta { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; margin-top: 2rem; }
+.maison-hero__order { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 1.5rem; }
+.maison-hero__order .label { font-size: 0.7rem; opacity: 0.85; margin-right: 0.3rem; }
 .maison-hero__visual { position: relative; justify-self: center; width: min(100%, 520px); }
 .maison-hero__bite { width: 100%; aspect-ratio: 1; }
 .maison-hero__bite img { transform: scale(1.12); }
@@ -55,7 +57,7 @@
   .maison-hero__text, .maison-infos__text { text-align: center; }
   .maison-hero__text .lead, .maison-infos__text .lead, .maison-infos__text .lead + p, .maison-points { margin-inline: auto; }
   .maison-points { max-width: 30em; text-align: left; }
-  .maison-hero__cta, .maison-infos__cta { justify-content: center; }
+  .maison-hero__cta, .maison-hero__order, .maison-infos__cta { justify-content: center; }
   .maison-hero__visual { width: min(100%, 420px); }
   .maison-infos .place { position: static; }
   .maison-photos__grid { grid-template-columns: repeat(2, 1fr); }
