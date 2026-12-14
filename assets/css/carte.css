@@ -1,0 +1,136 @@
+/* ===== Page Carte ===== */
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 200; background: var(--ink); color: var(--creme); padding: 0.6rem 1rem; border-radius: 0.5rem; }
+.skip-link:focus { top: 1rem; }
+
+.carte-hero { padding-top: calc(var(--header-h) + var(--section-y)); padding-bottom: 0; overflow: hidden; }
+.carte-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--gutter); align-items: center; padding-bottom: var(--section-y); }
+.carte-hero__text .display { font-size: var(--fs-1); }
+.carte-hero__text .lead { max-width: 34em; margin-top: 1.5rem; opacity: 0.9; }
+.carte-hero__cta { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; margin-top: 2.2rem; }
+.carte-hero__visual { position: relative; justify-self: center; width: min(100%, 520px); }
+.carte-hero__bite { width: 100%; aspect-ratio: 1; }
+.carte-hero__bite img { transform: scale(1.15); }
+.carte-hero__sticker { right: -4%; bottom: 4%; width: clamp(96px, 12vw, 150px); color: var(--creme); }
+.infoband--carte { background: var(--herbes-sombre); }
+
+/* Navigation catégories collante */
+.carte-nav { position: sticky; top: var(--header-h); z-index: 60; background: rgba(243, 241, 229, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(35, 31, 32, 0.08); }
+.carte-nav__scroll { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding: 0.6rem 0; }
+.carte-nav__scroll::-webkit-scrollbar { display: none; }
+.carte-nav a { flex: none; font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.82rem; padding: 0.65em 1.1em; border-radius: 999px; transition: background 0.3s, color 0.3s; }
+.carte-nav a:hover { background: rgba(35, 31, 32, 0.06); }
+.carte-nav a.is-active { background: var(--ink); color: var(--creme); }
+
+/* Catégories */
+.carte-cat__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(var(--gutter) * 1.5); align-items: start; }
+.carte-cat__head { position: sticky; top: calc(var(--header-h) + 4.75rem); }
+.carte-cat__intro { margin-top: 1.25rem; max-width: 30em; }
+.carte-cat__photo { margin-top: 2rem; max-width: 420px; }
+.carte-cat__body { padding-top: 0.5rem; }
+
+.dish-group + .dish-group { margin-top: 2.5rem; }
+.dish-group__title { font-size: 1.1rem; letter-spacing: 0.18em; color: var(--curcuma); margin-bottom: 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(35, 31, 32, 0.15); }
+.dish-list { display: grid; }
+.dish { position: relative; padding: 1.35rem 0; border-bottom: 1px solid rgba(35, 31, 32, 0.12); transition: padding-left 0.5s var(--ease-out); }
+.dish:first-child { border-top: 1px solid rgba(35, 31, 32, 0.12); }
+.dish:hover { padding-left: 0.6rem; }
+.dish::before { content: ''; position: absolute; left: 0; top: 50%; width: 0.45rem; height: 0.45rem; margin-top: -0.22rem; border-radius: 50%; background: var(--curcuma); transform: scale(0); transition: transform 0.4s var(--ease-bounce); }
+.dish:hover::before { transform: scale(1); }
+.dish__head { display: flex; align-items: baseline; gap: 0.8rem; }
+.dish__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.15rem, 1.5vw, 1.45rem); line-height: 1.15; letter-spacing: -0.01em; display: inline; }
+.dish__leader { flex: 1; border-bottom: 1px dotted rgba(35, 31, 32, 0.35); transform: translateY(-0.35em); min-width: 1.5rem; }
+.price { font-family: var(--font-cond); font-weight: 600; font-size: 1.15rem; letter-spacing: 0.04em; white-space: nowrap; color: var(--chocolat); }
+.price--na { opacity: 0.35; }
+.dish__desc { margin-top: 0.4rem; max-width: 42em; opacity: 0.78; font-size: 0.98rem; }
+.tag { display: inline-block; vertical-align: middle; margin-left: 0.6rem; padding: 0.22em 0.6em; border-radius: 999px; font-family: var(--font-cond); font-weight: 600; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; background: var(--cajou); color: var(--ink); position: relative; top: -0.2em; }
+.tag--signature { background: var(--curcuma); color: var(--creme); }
+.tag--brunch { background: var(--herbes); color: var(--creme); }
+.tag--halal { background: var(--olives-sombre); color: var(--creme); }
+
+/* Aperçu photo flottant au survol d'un plat (desktop) */
+.dish-preview { position: fixed; top: 0; left: 0; z-index: 70; width: 260px; aspect-ratio: 3 / 4; border-radius: 1rem; overflow: hidden; pointer-events: none; opacity: 0; transform: scale(0.8) rotate(-4deg); box-shadow: 0 30px 60px -20px rgba(35, 31, 32, 0.45); }
+.dish-preview img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: none), (pointer: coarse), (max-width: 1023px) { .dish-preview { display: none; } }
+
+.carte-cta .lead { margin-top: 1rem; }
+.carte-cta__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+
+@media (max-width: 1023px) {
+  .carte-hero__grid { grid-template-columns: 1fr; }
+  .carte-hero__visual { width: min(100%, 420px); }
+  .carte-cat__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .carte-cat__head { position: static; }
+  .carte-cat__photo { max-width: 100%; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 600px) {
+  .dish__head { flex-wrap: wrap; gap: 0.3rem 0.8rem; }
+  .dish__leader { display: none; }
+  .dish__name { display: block; width: 100%; }
+  .tag { margin-left: 0.5rem; top: -0.1em; }
+}
+
+/* Filtres rapides Tout · Sucré · Salé · Boissons */
+.carte-nav__inner { display: flex; align-items: center; gap: 1rem; }
+.carte-nav__scroll { min-width: 0; flex: 1; }
+.carte-filters { display: flex; gap: 0.3rem; flex: none; padding-right: 1rem; border-right: 1px solid rgba(35, 31, 32, 0.15); }
+.carte-filter { font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; padding: 0.6em 1em; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(35, 31, 32, 0.25); transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+.carte-filter:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.carte-filter[aria-pressed="true"] { background: var(--curcuma); color: var(--blanc); box-shadow: none; }
+.carte-cat__head .ornament--line { margin-top: 1rem; }
+@media (max-width: 860px) {
+  .carte-nav__inner { flex-direction: column; align-items: stretch; gap: 0; }
+  .carte-filters { padding: 0.55rem 0 0.15rem; border-right: 0; overflow-x: auto; scrollbar-width: none; }
+  .carte-filters::-webkit-scrollbar { display: none; }
+}
+
+/* Vue filtrée : plus compacte, sans les grandes photos de catégorie */
+.is-filtered .carte-cat__photo { display: none; }
+.is-filtered .carte-cat { padding-block: clamp(2.5rem, 5vw, 4rem); }
+.is-filtered .carte-cat__head { position: static; }
+
+/* Mobile : fondu sur le bord droit pour montrer que le menu des catégories défile */
+@media (max-width: 860px) {
+  .carte-nav__scroll { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 2rem; }
+}
+
+/* ---------- Mobile : mise en page centrée ---------- */
+/* Tablette & mobile : dès que les colonnes s'empilent (≤ 1023 px), les en-têtes sont centrés */
+@media (max-width: 1023px) {
+  .carte-hero__text, .carte-cat__head, .carte-cta { text-align: center; }
+  .carte-hero__text .lead, .carte-cat__intro { margin-inline: auto; }
+  .carte-hero__cta, .carte-cta__btns { justify-content: center; }
+  .carte-cat__photo, .carte-hero__visual { margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .carte-cat__body { text-align: center; }
+  .carte-hero__cta { flex-direction: column; gap: 1.4rem; }
+  .dish__head { justify-content: center; flex-wrap: wrap; gap: 0.3rem 0.8rem; }
+  .dish__leader { display: none; }
+  .dish__name { display: block; width: 100%; }
+  .dish__desc { margin-inline: auto; }
+  .dish:hover { padding-left: 0; }
+  .dish::before { display: none; }
+}
+
+.carte-nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(243, 241, 229, 0.97); }
+
+
+
+/* ---------- Bulle « votre maison » dans la navigation collante ---------- */
+.carte-nav__row { display: flex; align-items: center; gap: 1rem; flex: none; }
+.carte-nav__site { flex: none; padding-right: 1rem; border-right: 1px solid rgba(35, 31, 32, 0.15); }
+.carte-nav .bulle { padding: 0.2rem 0.2rem 0.2rem 0.7rem; box-shadow: inset 0 0 0 1px rgba(35, 31, 32, 0.14); }
+.carte-nav .bulle__opt { padding: 0.5em 0.8em; font-size: 0.76rem; }
+.carte-nav .bulle__ico { width: 0.95rem; height: 0.95rem; }
+@media (max-width: 1100px) {
+  .carte-nav__inner { flex-direction: column; align-items: stretch; gap: 0; }
+  .carte-nav__row { overflow-x: auto; scrollbar-width: none; padding: 0.45rem 0 0.1rem; gap: 0.6rem; }
+  .carte-nav__scroll { padding: 0.35rem 0 0.45rem; }
+  .carte-nav a { padding: 0.55em 0.95em; }
+  .carte-nav__row::-webkit-scrollbar { display: none; }
+  .carte-nav__site { padding-right: 0.75rem; }
+  .carte-filters { padding: 0; border-right: 0; overflow: visible; }
+}
+/* Catégories visibles : sur mobile le haut de la catégorie passe sous la nav collante */
+[data-cat] { scroll-margin-top: calc(var(--header-h) + 7rem); }
+@media (min-width: 1101px) { [data-cat] { scroll-margin-top: calc(var(--header-h) + 3.5rem); } }

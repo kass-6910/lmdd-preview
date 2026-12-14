@@ -1,0 +1,72 @@
+/* ===== Fiche maison (croix-rousse.html, charpennes.html) =====
+   Réutilise main.css (coquille, boutons, cadres) et home.css (carte d'adresse .place, horaires, bandeau « en travaux »). */
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 200; background: var(--ink); color: var(--creme); padding: 0.6rem 1rem; border-radius: 0.5rem; }
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Hero ---------- */
+.maison-hero { padding-top: calc(var(--header-h) + var(--section-y)); overflow: hidden; }
+.maison-hero__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--gutter); align-items: center; }
+.maison-hero__text .display { font-size: var(--fs-1); }
+.maison-hero__text .lead { max-width: 34em; margin-top: 1.5rem; opacity: 0.9; }
+.maison-hero__status { display: inline-flex; align-items: center; gap: 0.6em; margin-top: 1.4rem; font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.82rem; }
+.maison-hero__status::before { content: ''; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--cajou); }
+.maison-hero__cta { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; margin-top: 2rem; }
+.maison-hero__visual { position: relative; justify-self: center; width: min(100%, 520px); }
+.maison-hero__bite { width: 100%; aspect-ratio: 1; }
+.maison-hero__bite img { transform: scale(1.12); }
+.maison-hero__sticker { right: -4%; bottom: 4%; width: clamp(96px, 12vw, 150px); color: var(--creme); }
+
+/* ---------- Infos pratiques : texte + carte d'adresse ---------- */
+.maison-infos__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--gutter) * 1.5); align-items: start; }
+.maison-infos__text .lead { margin-top: 1.4rem; max-width: 32em; }
+.maison-infos__text .lead + p { margin-top: 1rem; max-width: 36em; }
+.maison-points { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+.maison-points li { display: flex; align-items: flex-start; gap: 0.7em; }
+.maison-points .ico { width: 1.25em; height: 1.25em; flex: none; color: var(--curcuma); margin-top: 0.15em; }
+.maison-infos__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; margin-top: 2rem; }
+.maison-infos .place { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+
+/* ---------- Photos ---------- */
+.maison-photos__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; margin-top: clamp(1.8rem, 3.5vw, 2.8rem); }
+.maison-photos__item { position: relative; aspect-ratio: 4 / 5; border-radius: 1rem; overflow: hidden; background: var(--cajou-clair); cursor: zoom-in; }
+.maison-photos__item:nth-child(even) { margin-top: 1.4rem; }
+.maison-photos__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+.maison-photos__item:hover img { transform: scale(1.06); }
+.maison-photos__item:focus-visible { outline: 3px solid var(--miel); outline-offset: 3px; }
+
+/* ---------- L'autre maison ---------- */
+.maison-autre__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
+.maison-autre__card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem 1.4rem; margin-top: 0; padding: clamp(1rem, 2vw, 1.6rem) clamp(1.2rem, 2.5vw, 2rem); border-radius: var(--radius-lg); background: var(--lait); color: var(--ink); box-shadow: 0 24px 60px -30px rgba(35, 31, 32, 0.25); text-decoration: none; transition: transform 0.4s var(--ease-out), box-shadow 0.4s; }
+.maison-autre__card:hover { transform: translateY(-3px); box-shadow: 0 30px 70px -30px rgba(35, 31, 32, 0.35); }
+.maison-autre__photo { display: block; width: clamp(84px, 10vw, 130px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--cajou-clair); }
+.maison-autre__photo img { width: 100%; height: 100%; object-fit: cover; }
+.maison-autre__body { display: grid; gap: 0.3rem; }
+.maison-autre__body .label { color: var(--curcuma); }
+.maison-autre__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.1; }
+.maison-autre__status { font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.78rem; color: var(--chocolat); }
+.maison-autre .soon { margin-top: 1.4rem; }
+
+/* ---------- Appel final ---------- */
+.maison-cta__btns { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.6rem; margin-top: 2rem; }
+
+/* ---------- Tablette : les colonnes s'empilent et se centrent ---------- */
+@media (max-width: 1023px) {
+  .maison-hero__grid, .maison-infos__grid { grid-template-columns: 1fr; }
+  .maison-hero__text, .maison-infos__text { text-align: center; }
+  .maison-hero__text .lead, .maison-infos__text .lead, .maison-infos__text .lead + p, .maison-points { margin-inline: auto; }
+  .maison-points { max-width: 30em; text-align: left; }
+  .maison-hero__cta, .maison-infos__cta { justify-content: center; }
+  .maison-hero__visual { width: min(100%, 420px); }
+  .maison-infos .place { position: static; }
+  .maison-photos__grid { grid-template-columns: repeat(2, 1fr); }
+  .maison-autre__grid { grid-template-columns: 1fr; }
+  .maison-autre__card { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .maison-hero__cta { flex-direction: column; gap: 1.2rem; }
+  .maison-hero__visual { max-width: 340px; }
+  .maison-photos__item:nth-child(even) { margin-top: 0.9rem; }
+}
+.maison-autre__btn { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 1023px) { .maison-autre__btn { justify-self: center; } }
