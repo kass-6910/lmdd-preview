@@ -358,6 +358,7 @@ body.menu-open .header, body.menu-open .header.is-scrolled { color: var(--creme)
   .header__logo { justify-self: start; width: 140px; }
   .header__right .btn { display: none; }
   .burger { display: grid; }
+  .header .cookie-progress { display: none; } /* retour client : le cookie de progression intriguait sur mobile */
 }
 
 /* Menu mobile plein écran */

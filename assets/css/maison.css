@@ -45,7 +45,9 @@
 .maison-autre__body { display: grid; gap: 0.3rem; }
 .maison-autre__body .label { color: var(--curcuma); }
 .maison-autre__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.1; }
-.maison-autre__status { font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.78rem; color: var(--chocolat); }
+.maison-autre__title .place__new { vertical-align: middle; margin-left: 0.4em; font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.1em; }
+.maison-autre__addr { font-size: 1rem; }
+.maison-autre__access { font-size: 0.92rem; opacity: 0.78; }
 .maison-autre .soon { margin-top: 1.4rem; }
 
 /* ---------- Appel final ---------- */
