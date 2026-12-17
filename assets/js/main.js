@@ -649,7 +649,7 @@
      - [data-sites="lyon villeurbanne"] : élément servi dans une seule maison
      - data-price-lyon="9,50 €" sur un .dish : prix propre à une maison
      - [data-site-link="uber|deliveroo|tel|instagram|maps|page"] : lien par maison (page = sa fiche)
-     - [data-order] : bouton « Commander en ligne » (sites.js → order), masqué tant qu'aucun lien n'est renseigné
+     - [data-order] : bouton « Commander en ligne » (sites.js → order) ; sans lien, un clic affiche « Manageo pas encore connecté »
      - [data-site-text="label|kicker|name|address|addressShort|telDisplay"]
      - [data-site-only] / [data-site-none] : visible avec / sans maison choisie
      - [data-open-status] (maison choisie) ou [data-open-status="lyon"] :
@@ -713,10 +713,19 @@
       const v = cfg ? cfg[a.dataset.siteLink] : '';
       a.setAttribute('href', v || a.dataset.default);
     });
-    // Commande en ligne (Manageo) : les boutons [data-order] n'apparaissent que si un lien existe
-    // (celui de la maison choisie, sinon le premier renseigné dans sites.js)
+    // Commande en ligne (Manageo) : lien de la maison choisie, sinon le premier renseigné dans sites.js.
+    // Sans aucun lien, le bouton reste visible et un clic affiche « Manageo pas encore connecté ».
     const orderUrl = (cfg && cfg.order) || (Object.values(SITES).find((c) => c.order) || {}).order || '';
-    $$('[data-order]').forEach((a) => { a.hidden = !orderUrl; if (orderUrl) a.setAttribute('href', orderUrl); });
+    $$('[data-order]').forEach((a) => {
+      a.hidden = false;
+      if (a.dataset.target === undefined) a.dataset.target = a.getAttribute('target') || '';
+      if (orderUrl) {
+        a.setAttribute('href', orderUrl); a.removeAttribute('data-order-pending');
+        if (a.dataset.target) a.setAttribute('target', a.dataset.target);
+      } else {
+        a.setAttribute('href', '#'); a.setAttribute('data-order-pending', ''); a.removeAttribute('target');
+      }
+    });
     $$('[data-site-text]').forEach((el) => {
       if (el.dataset.default === undefined) el.dataset.default = el.textContent;
       const v = cfg ? cfg[el.dataset.siteText] : '';
@@ -729,6 +738,25 @@
     document.dispatchEvent(new CustomEvent('lmdd:site', { detail: { site: siteState.current, cfg } }));
     if (persist && hasGSAP && typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
   }
+  // Bouton « Commander en ligne » sans lien : message en grand, en attendant le branchement Manageo
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-order-pending]');
+    if (!a) return;
+    e.preventDefault();
+    let dlg = document.querySelector('.notice');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'notice';
+      dlg.setAttribute('aria-label', 'Commande en ligne');
+      dlg.innerHTML = '<p class="notice__title">Manageo<br>pas encore connecté</p>'
+        + '<p class="notice__text">La commande en ligne arrive bientôt. En attendant : Uber Eats, Deliveroo, ou un coup de fil.</p>'
+        + '<button type="button" class="btn btn--sm btn--ink notice__close"><span>Fermer</span></button>';
+      document.body.appendChild(dlg);
+      dlg.querySelector('.notice__close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
+    }
+    if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+  });
   $$('[data-sitepicker]').forEach((picker) => {
     picker.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-site]');
