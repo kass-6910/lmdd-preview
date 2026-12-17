@@ -21,11 +21,11 @@
   <link rel="preload" href="assets/js/vendor/ScrollTrigger.min.js?v=ba1fa78e" as="script">
   <link rel="preload" href="assets/js/vendor/lenis.min.js?v=205b0d5f" as="script">
   <link rel="preload" href="assets/js/main.js?v=1ceacd74" as="script">
-  <link rel="preload" href="assets/js/home.js?v=27de688c" as="script">
+  <link rel="preload" href="assets/js/home.js?v=d32bf804" as="script">
   <script>(function(){var h=document.documentElement;h.classList.remove("no-js");try{if(sessionStorage.getItem("lmdd-vu")){h.classList.add("no-preloader");}else{sessionStorage.setItem("lmdd-vu","1");}}catch(e){}if(/[?&]static\b/.test(location.search)||matchMedia("(prefers-reduced-motion: reduce)").matches){h.classList.add("reduced-motion");}setTimeout(function(){if(!window.LMDD){h.classList.add("reduced-motion");}},4500);})();</script>
   <link rel="stylesheet" href="assets/css/fonts.css?v=792850d0">
-  <link rel="stylesheet" href="assets/css/main.css?v=d140b5e2">
-  <link rel="stylesheet" href="assets/css/home.css?v=0039b639">
+  <link rel="stylesheet" href="assets/css/main.css?v=4f0944c1">
+  <link rel="stylesheet" href="assets/css/home.css?v=9f54c243">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,7 +41,6 @@
       {"@type": "PostalAddress", "streetAddress": "63 Montée de la Grande-Côte", "postalCode": "69001", "addressLocality": "Lyon", "addressCountry": "FR"},
       {"@type": "PostalAddress", "streetAddress": "29 rue des Charmettes", "postalCode": "69100", "addressLocality": "Villeurbanne", "addressCountry": "FR"}
     ],
-    "hasMenu": "carte.html",
     "sameAs": ["https://www.instagram.com/lmddlyon/", "https://www.instagram.com/lmddvilleurbanne/", "https://www.instagram.com/lmddconfluence/", "https://www.instagram.com/lmdd.stpriest/", "https://www.tiktok.com/@lmdd.lyon", "https://www.tiktok.com/@lmddvilleurbanne"]
   }
   </script>
@@ -67,7 +66,6 @@
   <div class="container">
     <nav class="header__nav" aria-label="Navigation principale">
       <a href="#concept">L'histoire</a>
-      <a href="#carte">La carte</a>
       <a href="#lieu">Le lieu</a>
       <div class="nav-drop">
         <a href="#adresses" aria-haspopup="true">Nos maisons<span class="nav-drop__chev" aria-hidden="true"></span></a>
@@ -90,7 +88,6 @@
 <nav class="menu-overlay" id="menu-mobile" aria-label="Menu mobile">
   <div class="menu-overlay__links">
     <a href="#concept"><span>Notre <em>histoire</em></span></a>
-    <a href="#carte"><span>La <em>carte</em></span></a>
     <a href="#lieu"><span>Le lieu</span></a>
     <a href="#adresses"><span>Adresses &amp; horaires</span></a>
     <a href="#instagram"><span>Instagram</span></a>
@@ -111,8 +108,8 @@
         <h1 class="hero__title display" data-reveal="words" data-stagger="0.07">Un restaurant <em>à croquer</em></h1>
         <p class="hero__lead lead" data-reveal="up" data-delay="0.55">Gaufres à composer, brunchs généreux et desserts faits maison. Trois salons de thé où l'on vient chercher du réconfort sucré, comme chez soi.</p>
         <div class="hero__cta" data-reveal="up" data-delay="0.7">
-          <a class="btn btn--light magnetic" href="carte.html"><span>Découvrir la carte</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="link-underline" href="#adresses">Nous trouver</a>
+          <a class="btn btn--light magnetic" href="#adresses"><span>Nos maisons</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="link-underline" href="https://www.ubereats.com/fr/store/la-maison-des-delices/2Ec3B1i-TbKmL2lZtXYUTg" target="_blank" rel="noopener" data-site-link="uber">Commander en livraison</a>
         </div>
         <div class="hero__badges" data-reveal="fade" data-delay="0.9">
           <span><svg aria-hidden="true"><use href="#i-star"/></svg> 4,8/5 · 2 600 avis Google</span>
@@ -228,70 +225,6 @@
     </div>
   </section>
 
-  <!-- ============ CARTE : CARROUSEL HORIZONTAL (flèches, glisser, tactile) ============ -->
-  <section class="carte bg-cajou" id="carte" data-carousel data-carousel-auto="4500">
-    <div class="carte__inner">
-      <div class="container carte__head">
-        <div class="carte__headtext">
-          <p class="eyebrow" data-reveal="fade">La carte</p>
-          <h2 data-reveal="words">Tout est bon,<br>tout est <em>fait maison</em></h2>
-          <p class="carte__intro" data-reveal="up" data-delay="0.2">Desserts à composer, signatures, gamme Dubaï, brunch salé et coffee shop : tout est préparé sur place, chaque jour.</p>
-        </div>
-        <div class="carte__tools" data-reveal="up" data-delay="0.25">
-          <!-- Bulle « votre maison » : la carte, les horaires et les liens de commande s'adaptent à l'adresse choisie -->
-          <div class="bulle bulle--tail" data-sitepicker role="group" aria-label="Choisir votre maison">
-            <svg class="bulle__ico" aria-hidden="true"><use href="#i-pin"/></svg>
-            <span class="bulle__label">Votre maison</span>
-            <button type="button" class="bulle__opt" data-site="lyon" aria-pressed="false">Croix-Rousse</button>
-            <button type="button" class="bulle__opt" data-site="villeurbanne" aria-pressed="false">Charpennes</button>
-            <button type="button" class="bulle__opt" data-site="stpriest" aria-pressed="false">Saint-Priest</button>
-          </div>
-          <a class="btn btn--ink magnetic" href="carte.html"><span>Voir toute la carte</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-      </div>
-      <div class="container carousel__bar" data-reveal="fade" data-delay="0.3">
-        <div class="carousel__progress" data-carousel-progress aria-hidden="true"><span></span></div>
-        <div class="carousel__ctrl">
-          <button type="button" class="carousel__btn carousel__btn--prev" data-carousel-prev aria-label="Catégories précédentes"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <button type="button" class="carousel__btn" data-carousel-next aria-label="Catégories suivantes"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        </div>
-      </div>
-      <div class="carte__track" data-carousel-track>
-        <a class="carte__card" href="carte.html#composer" style="--card: var(--miel)">
-          <figure class="carte__card-img"><img src="assets/img/r013-m.webp" srcset="assets/img/r013-s.webp 480w, assets/img/r013-m.webp 900w" sizes="(max-width: 1023px) 78vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async"></figure>
-          <div class="carte__card-body"><span class="carte__card-num serif-italic">01</span><h3>À composer</h3><p>Super Gaufre · Gaufre · Crêpe · Pancake · Cheesecake</p><span class="carte__card-price label">dès 4,50 €</span></div>
-        </a>
-        <a class="carte__card" href="carte.html#signatures" style="--card: var(--fraise-sombre)">
-          <figure class="carte__card-img"><img src="assets/img/s056-m.webp" srcset="assets/img/s056-s.webp 480w, assets/img/s056-m.webp 900w" sizes="(max-width: 1023px) 78vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async"></figure>
-          <div class="carte__card-body"><span class="carte__card-num serif-italic">02</span><h3>Les signatures</h3><p>Le Choconut · Le Berry · Le Frambacio · Bowls</p><span class="carte__card-price label">dès 8,90 €</span></div>
-        </a>
-        <a class="carte__card" href="carte.html#dubai" style="--card: var(--curcuma)">
-          <figure class="carte__card-img"><img src="assets/img/s065-m.webp" srcset="assets/img/s065-s.webp 480w, assets/img/s065-m.webp 900w" sizes="(max-width: 1023px) 78vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async"></figure>
-          <div class="carte__card-body"><span class="carte__card-num serif-italic">03</span><h3>Gamme Dubaï</h3><p>Praliné pistache · chocolat · kunefe croustillant</p><span class="carte__card-price label">dès 7,90 €</span></div>
-        </a>
-        <a class="carte__card" href="carte.html#brunch" style="--card: var(--herbes)">
-          <figure class="carte__card-img"><img src="assets/img/r054-m.webp" srcset="assets/img/r054-s.webp 480w, assets/img/r054-m.webp 900w" sizes="(max-width: 1023px) 78vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async"></figure>
-          <div class="carte__card-body"><span class="carte__card-num serif-italic">04</span><h3>Brunch salé</h3><p>Formule all-day · Focaccina · Super Gaufre salée · Le Bené</p><span class="carte__card-price label">dès 4,50 €</span></div>
-        </a>
-        <a class="carte__card" href="carte.html#hot-dogs" style="--card: var(--chocolat)">
-          <figure class="carte__card-img"><img src="assets/img/r047-m.webp" srcset="assets/img/r047-s.webp 480w, assets/img/r047-m.webp 900w" sizes="(max-width: 1023px) 78vw, 30vw" width="1536" height="1024" alt="" loading="lazy" decoding="async"></figure>
-          <div class="carte__card-body"><span class="carte__card-num serif-italic">05</span><h3>Hot-dogs</h3><p>Saucisse bœuf halal AVS · Menu avec boisson &amp; nachos</p><span class="carte__card-price label">dès 6,90 €</span></div>
-        </a>
-        <a class="carte__card" href="carte.html#desserts" style="--card: var(--radis)">
-          <figure class="carte__card-img"><img src="assets/img/s100-m.webp" srcset="assets/img/s100-s.webp 480w, assets/img/s100-m.webp 900w" sizes="(max-width: 1023px) 78vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async"></figure>
-          <div class="carte__card-body"><span class="carte__card-num serif-italic">06</span><h3>Desserts</h3><p>San Sebastian · Tiramisus · Baklawa · Cookies by Maison Safa</p><span class="carte__card-price label">dès 4 €</span></div>
-        </a>
-        <a class="carte__card" href="carte.html#boissons" style="--card: var(--olives-sombre)">
-          <figure class="carte__card-img"><img src="assets/img/s087-m.webp" srcset="assets/img/s087-s.webp 480w, assets/img/s087-m.webp 900w" sizes="(max-width: 1023px) 78vw, 30vw" width="1024" height="1536" alt="" loading="lazy" decoding="async"></figure>
-          <div class="carte__card-body"><span class="carte__card-num serif-italic">07</span><h3>Coffee shop</h3><p>Pistachio latte · Matcha · Smoothies · Thé à la menthe</p><span class="carte__card-price label">dès 1,90 €</span></div>
-        </a>
-        <a class="carte__card carte__card--end" href="carte.html">
-          <div class="carte__card-body carte__card-body--end"><svg class="carte__card-bite" aria-hidden="true"><use href="#bite"/></svg><h3>Toute la carte, <em>avec les prix</em></h3><span class="btn btn--light btn--sm"><span>Ouvrir la carte</span></span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ BRUNCH DU WEEK-END ============ -->
   <section class="brunch section bg-radis" id="brunch">
     <div class="container brunch__grid">
@@ -308,7 +241,7 @@
           <li><span>Le Pancake américain</span><em>cream cheese, œuf, sirop d’érable<span class="price-note"> · 12,90&nbsp;€</span></em></li>
         </ul>
         <div class="brunch__cta" data-reveal="up" data-delay="0.2">
-          <a class="btn btn--ink magnetic" href="carte.html#brunch"><span>Voir le salé</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ink magnetic" href="#adresses"><span>Nos adresses</span><svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="link-underline" href="#adresses">Réserver par téléphone</a>
         </div>
       </div>
@@ -570,7 +503,6 @@
       <p>© <span data-year>2026</span> La Maison des Délices — Tous droits réservés</p>
       <nav class="footer__nav" aria-label="Pied de page">
         <a href="index.html">Accueil</a>
-        <a href="carte.html">La carte</a>
         <a href="index.html#adresses">Adresses</a>
         <a href="index.html#recrutement">Recrutement</a>
         <a href="mentions-legales.html">Mentions légales</a>
@@ -605,8 +537,8 @@
 <script src="assets/js/vendor/gsap.min.js?v=47da594c" defer></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js?v=ba1fa78e" defer></script>
 <script src="assets/js/vendor/lenis.min.js?v=205b0d5f" defer></script>
-<script src="assets/js/sites.js?v=0fbf5cbf" defer></script>
+<script src="assets/js/sites.js?v=a389de2e" defer></script>
 <script src="assets/js/main.js?v=1ceacd74" defer></script>
-<script src="assets/js/home.js?v=27de688c" defer></script>
+<script src="assets/js/home.js?v=d32bf804" defer></script>
 </body>
 </html>

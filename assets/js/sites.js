@@ -1,7 +1,7 @@
 /* =====================================================================
    LA MAISON DES DÉLICES — les maisons (une seule source de vérité)
    Utilisé par : la bande d'infos du hero (ouvert / fermé en direct),
-   la bulle « votre maison » (carte par adresse), les liens de commande
+   le menu « Nos maisons », les liens de commande
    (Uber Eats, Deliveroo, téléphone), les cartes d'adresses et les fiches
    maison (page : croix-rousse.html / charpennes.html).
 

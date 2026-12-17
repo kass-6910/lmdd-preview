@@ -96,45 +96,9 @@ html.reduced-motion .rotate__word { transform: none !important; }
   .gallery__cap { left: 8px; bottom: 8px; font-size: 0.68rem; padding: 0.5em 0.75em; }
 }
 
-/* ---------- Carte : carrousel horizontal (flèches, glisser, tactile) ---------- */
-.carte { position: relative; overflow: hidden; }
-.carte__inner { padding-block: clamp(3rem, 6vw, 5rem); }
-.carte__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
-.carte__headtext { max-width: 40em; }
-.carte__intro { max-width: 34em; margin-top: 1rem; }
-.carte__tools { display: flex; flex-direction: column; align-items: flex-end; gap: 1.1rem; }
-.carte__track { display: flex; gap: clamp(1rem, 2vw, 1.8rem); padding: 0.5rem var(--gutter) 1.2rem max(var(--gutter), calc((100vw - var(--container)) / 2)); scroll-padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2)); }
-.carte__card { --card: var(--miel); position: relative; flex: none; width: clamp(250px, 24vw, 360px); display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; background: var(--card); color: var(--creme); transition: transform 0.6s var(--ease-out); }
-.carte__card:hover { transform: translateY(-8px); }
-.carte__card[style*="--radis"], .carte__card[style*="--miel"], .carte__card[style*="--cajou"] { color: var(--ink); }
-.carte__card[style*="--miel"] .carte__card-num, .carte__card[style*="--radis"] .carte__card-num { color: var(--chocolat); opacity: 1; }
-.carte__card-img { aspect-ratio: 4 / 3.8; overflow: hidden; }
-.carte__card-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1s var(--ease-out); }
-.carte__card:hover .carte__card-img img { transform: scale(1.2); }
-.carte__card-body { padding: 1.3rem 1.5rem 1.5rem; display: grid; gap: 0.45rem; }
-.carte__card-num { font-size: 1.1rem; opacity: 0.8; }
-.carte__card h3 { font-size: clamp(1.5rem, 2vw, 1.9rem); }
-.carte__card p { font-size: 0.95rem; opacity: 0.9; line-height: 1.4; }
-.carte__card-price { margin-top: 0.3rem; opacity: 0.9; }
-.carte__card--end { background: var(--ink); justify-content: center; align-items: center; text-align: center; }
-.carte__card-body--end { padding: 3rem 2rem; justify-items: center; gap: 1.4rem; }
-.carte__card-bite { width: 72px; height: 72px; color: var(--curcuma); }
-.carte__card--end h3 { font-size: 2rem; }
-.carte__card--end h3 em { color: var(--cajou); }
-@media (max-width: 1023px) {
-  .carte__head { flex-direction: column; align-items: center; }
-  .carte__tools { align-items: center; }
-  .carte__intro { margin-inline: auto; }
-  .carte__card { width: 76vw; max-width: 360px; }
-}
-@media (max-width: 760px) {
-  .carousel__bar { margin-inline: var(--gutter); }
-}
-
 /* ---------- Brunch ---------- */
 .brunch { color: var(--ink); --accent: var(--chocolat); }
-.brunch .eyebrow, .carte .eyebrow { color: var(--ink); }
-.carte { --accent: var(--chocolat); }
+.brunch .eyebrow { color: var(--ink); }
 .brunch__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: calc(var(--gutter) * 1.5); align-items: center; }
 .brunch__text .lead { margin-top: 1.4rem; max-width: 32em; color: var(--ink); }
 .brunch__list { margin-top: 2rem; display: grid; }
@@ -209,7 +173,6 @@ html.reduced-motion .brunch__img, html.no-js .brunch__img { --bite: 175%; }
 .bstar__base { color: rgba(243, 241, 229, 0.16); }
 .bstar__fill { position: absolute; inset: 0; color: var(--miel); }
 
-/* ---------- Cartes Google chargées au clic ---------- */
 .place__map-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.8rem; text-align: center; padding: 1rem;
   background-color: var(--cajou-clair);
   background-image:
@@ -272,16 +235,15 @@ html.reduced-motion .brunch__img, html.no-js .brunch__img { --bite: 175%; }
 
 /* ---------- Tablette & mobile : mise en page centrée dès que les colonnes s'empilent (≤ 1023 px) ---------- */
 @media (max-width: 1023px) {
-  .hero__text, .story__head, .story__chapter, .carte__head, .brunch__text,
+  .hero__text, .story__head, .story__chapter, .brunch__text,
   .avis__score, .avis__quotes, .adresses__head, .adresses__note, .place__body { text-align: center; }
   .hero .eyebrow { display: block; }
   .hero .eyebrow::before, .hero .eyebrow::after { display: none; }
-  .hero__lead, .story__head, .story__chapter .lead, .story__chapter p + p, .carte__intro, .adresses__head p { margin-inline: auto; }
+  .hero__lead, .story__head, .story__chapter .lead, .story__chapter p + p, .adresses__head p { margin-inline: auto; }
   .hero__cta, .hero__badges, .brunch__cta, .place__cta, .place__kicker { justify-content: center; }
   .story__logo { margin-inline: auto; }
   .story__quote { padding: 3.4rem 0 0; }
   .story__quote-ico { left: 50%; transform: translateX(-50%); }
-  .carte__head .btn { justify-self: center; }
   .avis__score { justify-items: center; }
   .avis__quotes blockquote { border-left: 0; border-top: 3px solid var(--cajou); }
   .place__body address, .place__meta { display: block; }
@@ -374,9 +336,6 @@ html.reduced-motion .brunch__img, html.no-js .brunch__img { --bite: 175%; }
   .story__values h4 { font-size: 0.95rem; }
   .story__chapter { padding: 1.5rem 0; }
   .story__cookie { width: min(70vw, 300px); }
-  .carte__intro { display: none; }
-  .carte__card { width: 70vw; max-width: 320px; }
-  .carte__card-img { aspect-ratio: 4 / 3.4; }
   .brunch__img { max-width: 300px; }
   .brunch__list li { padding: 0.5rem 0; gap: 0.1rem; }
   .brunch__list span { font-size: 1.1rem; }

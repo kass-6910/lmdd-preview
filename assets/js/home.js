@@ -82,7 +82,7 @@
     const callPanel = bar.querySelector('#orderbar-call');
     const closeCall = () => { if (callPanel) callPanel.hidden = true; if (callBtn) callBtn.setAttribute('aria-expanded', 'false'); };
     if (callBtn && callPanel) callBtn.addEventListener('click', () => { const open = callPanel.hidden; callPanel.hidden = !open; callBtn.setAttribute('aria-expanded', String(open)); });
-    if (hasGSAP && typeof ScrollTrigger !== 'undefined' && document.querySelector('#carte') && document.querySelector('#adresses')) {
+    if (hasGSAP && typeof ScrollTrigger !== 'undefined' && document.querySelector('#adresses')) {
       // visible dès que la bande d'infos du hero est sortie de l'écran, jusqu'aux adresses
       const startEl = document.querySelector('.hero') || document.querySelector('#galerie');
       ScrollTrigger.create({ trigger: startEl, start: 'bottom 60%', endTrigger: '#adresses', end: 'top 85%', refreshPriority: -1, onToggle: (s) => { bar.classList.toggle('is-visible', s.isActive); if (!s.isActive) closeCall(); } });

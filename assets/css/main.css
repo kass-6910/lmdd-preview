@@ -437,7 +437,6 @@ body.menu-open .header, body.menu-open .header.is-scrolled { color: var(--creme)
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-
 /* ---------- Ornements calligraphiques de la charte (masques recolorables) ---------- */
 .ornament { display: block; color: var(--accent, var(--curcuma)); background: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
 .ornament--line { width: clamp(150px, 16vw, 230px); aspect-ratio: 440 / 120; -webkit-mask-image: url('../img/orn/orn-line.png'); mask-image: url('../img/orn/orn-line.png'); margin-top: 1.2rem; }
@@ -473,7 +472,6 @@ body.menu-open .header, body.menu-open .header.is-scrolled { color: var(--creme)
 /* En-tête : fond plein plutôt qu'un flou recalculé à chaque image */
 .header.is-scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(243, 241, 229, 0.97); }
 
-
 /* =====================================================================
    Retours client (nov. 2026) : bande statique, logos de commande, bulle « votre maison »
    ===================================================================== */
@@ -495,27 +493,8 @@ body.menu-open .header, body.menu-open .header.is-scrolled { color: var(--creme)
 .footer__brands { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.3rem 0 0.4rem; }
 .footer__brands .brand { height: 2.1rem; font-size: 0.86rem; }
 
-/* ---------- Bulle « votre maison » : la carte, les horaires et les liens s'adaptent ---------- */
-.bulle { position: relative; display: inline-flex; align-items: center; gap: 0.15rem; padding: 0.3rem 0.3rem 0.3rem 0.85rem; border-radius: 999px; background: var(--blanc); color: var(--ink); box-shadow: 0 14px 34px -16px rgba(35, 31, 32, 0.5), inset 0 0 0 1px rgba(35, 31, 32, 0.08); }
-.bulle__ico { width: 1.05rem; height: 1.05rem; color: var(--fraise-sombre); margin-right: 0.45rem; flex: none; }
-.bulle__label { font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem; opacity: 0.7; margin-right: 0.55rem; white-space: nowrap; }
-.bulle__opt { padding: 0.6em 0.95em; border-radius: 999px; font-family: var(--font-cond); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; line-height: 1; color: inherit; white-space: nowrap; transition: background 0.3s, color 0.3s; }
-.bulle__opt:hover { background: rgba(35, 31, 32, 0.06); }
-.bulle__opt[aria-pressed="true"] { background: var(--fraise-sombre); color: var(--creme); }
-.bulle--tail::after { content: ''; position: absolute; left: 1.6rem; bottom: -0.5rem; width: 0.9rem; height: 0.9rem; background: var(--blanc); clip-path: polygon(0 0, 100% 0, 15% 100%); }
-@media (max-width: 480px) { .bulle__label { display: none; } }
 /* Élément réservé à une autre maison que celle choisie */
-.is-elsewhere { display: none !important; }
 /* Carte d'adresse de la maison choisie */
-.place.is-mine { box-shadow: 0 0 0 2px var(--fraise-sombre), 0 24px 60px -30px rgba(35, 31, 32, 0.25); }
-.place.is-mine .place__kicker::after { content: 'Votre maison'; padding: 0.25em 0.6em; border-radius: 999px; background: var(--fraise-sombre); color: var(--creme); font-size: 0.7rem; }
-
-/* Bulle d'aide (page carte) : apparaît une fois sous la bulle si aucune maison n'est choisie */
-.bulle-hint { position: absolute; z-index: 5; left: var(--gutter); top: calc(100% + 0.6rem); max-width: 280px; padding: 0.8rem 2.3rem 0.85rem 1rem; border-radius: 1rem; background: var(--fraise-sombre); color: var(--creme); font-size: 0.9rem; line-height: 1.35; box-shadow: 0 18px 40px -16px rgba(35, 31, 32, 0.5); }
-.bulle-hint::before { content: ''; position: absolute; left: 1.6rem; top: -0.55rem; width: 1rem; height: 1rem; background: inherit; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.bulle-hint__close { position: absolute; right: 0.35rem; top: 0.35rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; color: inherit; }
-.bulle-hint__close:hover { background: rgba(243, 241, 229, 0.18); }
-.bulle-hint__close svg { width: 0.95rem; height: 0.95rem; transform: rotate(45deg); }
 
 /* ---------- Bande d'infos statique (hero) : adresses, ouvert / fermé en direct, commander ---------- */
 .infoband { position: relative; z-index: 2; color: var(--creme); }
@@ -536,12 +515,9 @@ a.infoband__site:hover .infoband__addr { text-decoration: underline; text-underl
 .infoband__tel .ico { width: 1em; height: 1em; }
 .infoband__lead { font-size: 1rem; line-height: 1.4; opacity: 0.92; max-width: 42em; }
 .infoband__lead strong { font-family: var(--font-display); font-weight: 500; font-size: 1.15em; }
-.infoband__grid--carte { grid-template-columns: minmax(0, 1fr) auto; }
-.infoband__grid--carte .infoband__site { padding-left: 0; border-left: 0; }
 @media (max-width: 1100px) {
   .infoband__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .infoband__order { grid-column: 1 / -1; justify-content: flex-start; padding-left: 0; border-left: 0; padding-top: 0.7rem; border-top: 1px solid rgba(243, 241, 229, 0.3); }
-  .infoband__grid--carte { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .infoband__grid { grid-template-columns: 1fr; gap: 0.55rem; }
@@ -552,8 +528,6 @@ a.infoband__site:hover .infoband__addr { text-decoration: underline; text-underl
   .infoband__status { grid-column: 2; grid-row: 1 / span 2; justify-self: end; text-align: right; font-size: 0.7rem; }
   .infoband__order { justify-content: center; }
   .infoband__order > .label { display: none; }
-  .infoband__grid--carte .infoband__site { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .infoband__grid--carte .infoband__status { grid-column: 1; grid-row: auto; justify-self: center; }
   .infoband__lead { text-align: center; }
 }
 
@@ -572,7 +546,6 @@ a.infoband__site:hover .infoband__addr { text-decoration: underline; text-underl
 [data-carousel-track].is-grabbing { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 [data-carousel-track] > * { scroll-snap-align: start; }
 @media (hover: none) { [data-carousel-track] { cursor: auto; } }
-
 
 /* ---------- Pied de page mobile : deux adresses côte à côte, liens sur une ou deux lignes ---------- */
 @media (max-width: 600px) {
