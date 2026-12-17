@@ -5,6 +5,8 @@
    (Uber Eats, Deliveroo, téléphone), les cartes d'adresses et les fiches
    maison (page : croix-rousse.html / charpennes.html).
 
+   order : lien de commande en ligne (Manageo). Vide = les boutons « Commander en ligne » restent masqués ;
+   si une seule maison a un lien, il sert partout.
    Horaires : [ouverture, fermeture] pour chaque jour, 0 = dimanche … 6 = samedi.
    Une fermeture inférieure ou égale à l'ouverture (ex. 01:00) = après minuit.
    Pour un jour de fermeture, mettre null.
@@ -32,7 +34,9 @@ window.LMDD_SITES = {
     deliveroo: 'https://deliveroo.fr/fr/menu/lyon/hotel-de-ville/la-maison-des-delices-l',
     instagram: 'https://www.instagram.com/lmddlyon/',
     maps: 'https://www.google.com/maps/dir/?api=1&destination=63+Mont%C3%A9e+de+la+Grande-C%C3%B4te+69001+Lyon',
-    page: 'croix-rousse.html'
+    page: 'croix-rousse.html',
+    /* TODO client : lien de commande en ligne Manageo de la Croix-Rousse (bouton masqué tant que vide) */
+    order: ''
   },
   villeurbanne: {
     label: 'Charpennes',
@@ -46,12 +50,14 @@ window.LMDD_SITES = {
       1: ['10:00', '00:00'], 2: ['10:00', '00:00'], 3: ['10:00', '00:00'], 4: ['10:00', '00:00'],
       5: ['10:00', '01:00'], 6: ['10:00', '01:00'], 0: ['10:00', '00:00']
     },
-    /* TODO client : liens de la boutique Charpennes (en attendant, ceux de la Croix-Rousse) */
+    /* TODO client : lien Uber Eats de Charpennes (en attendant, celui de la Croix-Rousse) ; Deliveroo trouvé en ligne */
     uber: 'https://www.ubereats.com/fr/store/la-maison-des-delices/2Ec3B1i-TbKmL2lZtXYUTg',
-    deliveroo: 'https://deliveroo.fr/fr/menu/lyon/hotel-de-ville/la-maison-des-delices-l',
+    deliveroo: 'https://deliveroo.fr/fr/menu/lyon/lyon-part-dieu/la-maison-des-delices-villeurbanne',
     instagram: 'https://www.instagram.com/lmddvilleurbanne/',
     maps: 'https://www.google.com/maps/dir/?api=1&destination=29+rue+des+Charmettes+69100+Villeurbanne',
-    page: 'charpennes.html'
+    page: 'charpennes.html',
+    /* TODO client : lien de commande en ligne Manageo de Charpennes */
+    order: ''
   },
   stpriest: {
     label: 'Saint-Priest',
@@ -70,6 +76,8 @@ window.LMDD_SITES = {
     deliveroo: 'https://deliveroo.fr/fr/menu/lyon/hotel-de-ville/la-maison-des-delices-l',
     instagram: 'https://www.instagram.com/lmdd.stpriest/',
     maps: 'https://www.google.com/maps/dir/?api=1&destination=Auchan+Porte+des+Alpes+Boulevard+Andr%C3%A9+Boulloche+69800+Saint-Priest',
-    page: 'saint-priest.html'
+    page: 'saint-priest.html',
+    /* TODO client : lien de commande en ligne Manageo de Saint-Priest */
+    order: ''
   }
 };

@@ -649,6 +649,7 @@
      - [data-sites="lyon villeurbanne"] : élément servi dans une seule maison
      - data-price-lyon="9,50 €" sur un .dish : prix propre à une maison
      - [data-site-link="uber|deliveroo|tel|instagram|maps|page"] : lien par maison (page = sa fiche)
+     - [data-order] : bouton « Commander en ligne » (sites.js → order), masqué tant qu'aucun lien n'est renseigné
      - [data-site-text="label|kicker|name|address|addressShort|telDisplay"]
      - [data-site-only] / [data-site-none] : visible avec / sans maison choisie
      - [data-open-status] (maison choisie) ou [data-open-status="lyon"] :
@@ -712,6 +713,10 @@
       const v = cfg ? cfg[a.dataset.siteLink] : '';
       a.setAttribute('href', v || a.dataset.default);
     });
+    // Commande en ligne (Manageo) : les boutons [data-order] n'apparaissent que si un lien existe
+    // (celui de la maison choisie, sinon le premier renseigné dans sites.js)
+    const orderUrl = (cfg && cfg.order) || (Object.values(SITES).find((c) => c.order) || {}).order || '';
+    $$('[data-order]').forEach((a) => { a.hidden = !orderUrl; if (orderUrl) a.setAttribute('href', orderUrl); });
     $$('[data-site-text]').forEach((el) => {
       if (el.dataset.default === undefined) el.dataset.default = el.textContent;
       const v = cfg ? cfg[el.dataset.siteText] : '';
